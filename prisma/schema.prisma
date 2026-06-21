@@ -1,0 +1,27 @@
+// Prisma schema for the Stripe webhook practice project.
+// Docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// THE SETTING: a normal e-commerce order row.
+// An order starts as "pending" when the customer begins Stripe Checkout, and is
+// flipped to "paid" by the webhook once payment is confirmed.
+model Order {
+  id              String   @id @default(cuid())
+  stripeSessionId String   @unique // the Checkout Session id (cs_...)
+  status          String   @default("pending") // "pending" | "paid"
+  amountTotal     Int // in the smallest currency unit (e.g. cents)
+  currency        String   @default("usd")
+  email           String?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}
+
+// THE SUBJECT (you design this): a table to record which Stripe event ids have
+// already been processed, so the webhook is idempotent. Intentionally left out.

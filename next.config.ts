@@ -1,7 +1,11 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  // Pin the workspace root to this project (a stray lockfile exists in a parent
+  // directory, which otherwise makes Next infer the wrong root).
+  turbopack: {
+    root: __dirname,
+  },
 };
 
 export default nextConfig;
