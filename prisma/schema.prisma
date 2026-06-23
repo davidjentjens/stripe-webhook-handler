@@ -25,3 +25,8 @@ model Order {
 
 // THE SUBJECT (you design this): a table to record which Stripe event ids have
 // already been processed, so the webhook is idempotent. Intentionally left out.
+
+model ProcessedEvent {
+  eventId   String   @id // the Stripe event id (evt_...)
+  createdAt DateTime @default(now())
+}

@@ -31,7 +31,7 @@ export function ProductCard({ product }: { product: Product }) {
               }),
             )
           }
-          className="rounded-full bg-foreground text-background px-4 py-2 text-sm font-medium hover:opacity-90 transition"
+          className="rounded-full bg-foreground text-background px-4 py-2 text-sm font-medium hover:opacity-90 transition cursor-pointer"
         >
           Add to cart
         </button>

@@ -72,7 +72,7 @@ export function Cart() {
               <div className="flex items-center gap-2">
                 <button
                   onClick={() => dispatch(decrementItem(item.id))}
-                  className="w-6 h-6 rounded-full border border-black/15 dark:border-white/20 leading-none"
+                  className="w-6 h-6 rounded-full border border-black/15 dark:border-white/20 leading-none cursor-pointer"
                   aria-label={`Decrease ${item.name}`}
                 >
                   −
@@ -89,7 +89,7 @@ export function Cart() {
                       }),
                     )
                   }
-                  className="w-6 h-6 rounded-full border border-black/15 dark:border-white/20 leading-none"
+                  className="w-6 h-6 rounded-full border border-black/15 dark:border-white/20 leading-none cursor-pointer"
                   aria-label={`Increase ${item.name}`}
                 >
                   +
@@ -115,7 +115,7 @@ export function Cart() {
       <button
         onClick={handleCheckout}
         disabled={items.length === 0 || loading}
-        className="mt-4 w-full rounded-full bg-foreground text-background py-2.5 text-sm font-medium hover:opacity-90 transition disabled:opacity-40"
+        className="mt-4 w-full rounded-full bg-foreground text-background py-2.5 text-sm font-medium hover:opacity-90 transition disabled:opacity-40 cursor-pointer"
       >
         {loading ? "Redirecting…" : "Checkout"}
       </button>
